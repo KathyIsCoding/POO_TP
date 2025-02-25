@@ -1,0 +1,16 @@
+# Python specific
+*.pyc
+*.pyo
+__pycache__/
+.pytest_cache/
+
+# venv
+venv/
+.venv
+
+# macOS specific
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
