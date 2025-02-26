@@ -41,6 +41,10 @@ Pour exécuter les tests, exécutez la commande suivante :
 pytest
 ```
 
+Pour rajouter un fichier de test, créez un fichier `test_<nom-du-fichier>.py` dans le dossier `tests/`.
+Les fonctions de test doivent commencer par `test_`.
+
+
 Plus d'informations sur `pytest` [ici](https://docs.pytest.org/en/stable/).
 
 ## Attendus sur les commits
