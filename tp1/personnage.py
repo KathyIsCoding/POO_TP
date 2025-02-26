@@ -1,7 +1,7 @@
 class Personnage:
     def __init__(self, pv, nom):
         self.__pv = pv
-        self.nom = nom
+        self.__nom = nom
     
     @property
     def pv(self):
@@ -10,5 +10,5 @@ class Personnage:
     def ajouter_pv(self, pv: int):
         self.__pv += pv
     
-    def attaquer(self, ennemi):
+    def se_reposer(self):
         pass
