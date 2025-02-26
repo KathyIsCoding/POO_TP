@@ -6,6 +6,17 @@ Pour forker le projet, cliquez sur le bouton "Fork" en haut à droite de la page
 
 > TODO: ajouter instructions pour cloner le projet, namespace, les groupes etc.
 
+## Cloner le projet
+
+Pour cloner le projet, exécutez la commande suivante :
+
+```bash
+git clone https://<nom-utilisateur>@gitlabsu.sorbonne-universite.fr/...
+```
+
+Saisissez votre mot de passe Gitlab.
+
+
 ## Exécuter un `main.py`
 
 Pour exécuter un fichier `main.py`, exécutez la commande suivante :
@@ -40,6 +51,77 @@ Des commits réguliers nous permettent de suivre l'avancement de votre travail e
 - Les commits doivent être "atomiques" : un commit = une fonctionnalité ou une correction de bug.
 - En une séance de TP, il est attendu un minimum de 3 commits.
 
+## Workflow usuel avec Git
+
+### Travail basique
+
+1. Récupérer les dernières modifications du dépôt distant :
+
+```bash
+git pull
+```
+
+2. Ajouter les fichiers modifiés ou créés à l'index :
+
+```bash
+git add <fichier1> <fichier2> ...
+```
+
+3. Valider les modifications :
+
+```bash
+git commit -m "Message de commit"
+```
+
+4. Envoyer les modifications sur le dépôt distant :
+
+```bash
+git push
+```
+
+### Travailler avec des branches
+
+Utiliser des branches permet de travailler sur des fonctionnalités ou des correctifs sans impacter le code principal. C'est une bonne pratique pour travailler en équipe, et obligatoire dans la plupart des projets professionnels.
+
+1. Créer une branche :
+
+```bash
+git checkout -b <nom-de-branche>
+```
+ou
+```bash
+git switch -c <nom-de-branche>
+```
+
+On a créé et basculé sur la branche `<nom-de-branche>`.
+
+2. Faire des modifications, ajouter, valider et pousser les modifications comme d'habitude.
+
+3. Revenir sur la branche principale :
+
+```bash
+git checkout main
+```
+ou
+```bash
+git switch main
+```
+
+4. Fusionner la branche `<nom-de-branche>` avec la branche principale :
+
+```bash
+git merge <nom-de-branche>
+```
+
+5. Pousser les modifications sur le dépôt distant :
+
+```bash
+git push
+```
+
+Pour un exemple complet et complexe de workflow avec Git, voir [ce tutoriel](https://nvie.com/posts/a-successful-git-branching-model/).
+
+
 ## Liens utiles
 
 - [Documentation Python](https://docs.python.org/3/)
@@ -48,3 +130,6 @@ Des commits réguliers nous permettent de suivre l'avancement de votre travail e
 - [Git](https://git-scm.com/doc)
 - [Markdown](https://guides.github.com/features/mastering-markdown/)
 
+## Contact
+
+Téo Lohrer - teo.lohrer@sorbonne-universite.fr
