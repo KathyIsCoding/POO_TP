@@ -12,3 +12,6 @@ class Personnage:
     
     def se_reposer(self):
         pass
+
+    def __str__(self) -> str:
+        return f"nom: {self.__nom}\nPV: {self.__pv}"

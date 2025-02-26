@@ -7,14 +7,12 @@ def random_personnage() -> Personnage:
     return Personnage(pv=random_pv, nom=random_nom)
 
 def main():
-    p1 = random_personnage()
-    print(f"Nom: {p1.nom}")
-    print(f"PV: {p1.pv}")
-    p1.ajouter_pv(10)
-    print(f"PV: {p1.pv}")
-
-    p2 = random_personnage()
-    p1.attaquer(p2)
+    p = random_personnage()
+    print(p)
+    p.ajouter_pv(10)
+    print(p)
+    p.se_reposer()
+    print(p)
 
 if __name__ == "__main__":
     main()
