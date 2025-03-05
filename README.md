@@ -2,9 +2,9 @@
 
 ## Forker le projet
 
-Pour forker le projet, cliquez sur le bouton "Fork" en haut à droite de la page.
-
-> TODO: ajouter instructions pour cloner le projet, namespace, les groupes etc.
+Pour forker le projet, cliquez sur le bouton "Fork" en haut à droite
+de la page en choississant le namespace correspondant à votre groupe
+de TP.
 
 ## Cloner le projet
 
