@@ -1,8 +1,7 @@
 from abc import ABC, abstractmethod
+import random
 
-import random 
-
-#NIVEAU I: Creer les interfaces
+# INTERFACES
 class I_Personne(ABC):
     @abstractmethod
     def message(self):
@@ -18,31 +17,59 @@ class I_Soigneur(ABC):
     def soigner(self, cible):
         pass
 
-#NIVEAU II: Classe abstraite
+# CLASSE ABSTRAITE
 class PersonnageAbs(I_Personne, ABC):
     def __init__(self, nom):
-        self.nom = nom
-        self.pv = random.randint(0, 100)
+        self._nom = nom
+        self._pv = random.randint(50, 100)
+
+    @property
+    def nom(self):
+        return self._nom
+
+    @property
+    def pv(self):
+        return self._pv
+
+    def ajouter_pv(self, val):
+        self._pv += val
+
     @abstractmethod
     def message(self):
         pass
-    
-#NIVEAU III: Classe de base 
+
+# CLASSE DE BASE
 class Personnage(PersonnageAbs):
     def message(self):
-        print(f"[{self.nom}] points de vie = {self.pv}")    
+        print(f"{self.nom} a {self.pv} PV")
 
-#NIVEAU IV: Classes mieux définies
+    def __str__(self):
+        classe = type(self).__name__
+        txt = f"{classe} : {self.nom} ({self.pv} PV)"
+
+        if isinstance(self, I_Guerrier):
+            txt += f", attaque={self.pts_attaque}"
+
+        if isinstance(self, I_Soigneur):
+            txt += f", soin={self.pts_medoc}"
+
+        if isinstance(self, Samourai):
+            txt += f", vitesse={self.vitesse}"
+
+        if isinstance(self, Viking):
+            txt += f", rage={self.rage}"
+
+        return txt
+
+# CLASSES CONCRÈTES
+
 class Guerrier(Personnage, I_Guerrier):
     def __init__(self, nom, attaque):
         super().__init__(nom)
-        self.pts_attaque = attaque 
+        self.pts_attaque = attaque
 
     def combattre(self, cible):
-        cible.pv -= self.pts_attaque
-    
-    def message(self):
-        print(f"Je suis {self.nom}, un guerrier avec {self.pv} points de vie et {self.pts_attaque} points d'attaque.")
+        cible.ajouter_pv(-self.pts_attaque)
 
 class Soigneur(Personnage, I_Soigneur):
     def __init__(self, nom, medoc):
@@ -50,47 +77,35 @@ class Soigneur(Personnage, I_Soigneur):
         self.pts_medoc = medoc
 
     def soigner(self, cible):
-        cible.pv += self.pts_medoc
-
-    def message(self):
-        print(f"Je suis {self.nom}, un soigneur avec {self.pv} points de vie et {self.pts_soin} points de soin.")
+        cible.ajouter_pv(self.pts_medoc)
 
 class Paladin(Personnage, I_Guerrier, I_Soigneur):
     def __init__(self, nom):
         super().__init__(nom)
-        self.pts_attaque = 10 
-        self.pts_medoc = 5 
+        self.pts_attaque = 10
+        self.pts_medoc = 5
 
     def combattre(self, cible):
-        cible.pv -= self.pts_attaque
+        cible.ajouter_pv(-self.pts_attaque)
 
     def soigner(self, cible):
-        cible.pv += self.pts_medoc
-
-    def message(self):
-        print(f"Je suis {self.nom}, un paladin avec {self.pv} points de vie, {self.pts_attaque} points d'attaque et {self.pts_medoc} points de soin.")
+        cible.ajouter_pv(self.pts_medoc)
 
 class Samourai(Personnage, I_Guerrier):
     def __init__(self, nom):
         super().__init__(nom)
-        self.pts_attaque = 18   
-        self.vitesse = 12 
+        self.pts_attaque = 18
+        self.vitesse = 12
 
     def combattre(self, cible):
-        cible.pv -= self.pts_attaque
-
-    def message(self):
-        print(f"Je suis {self.nom}, un samouraï agile ({self.pv} points de vie, {self.pts_attaque} points d'attaque et une vitesse de {self.vitesse}).")
+        cible.ajouter_pv(-self.pts_attaque)
 
 class Viking(Personnage, I_Guerrier):
     def __init__(self, nom):
         super().__init__(nom)
-        self.pts_attaque = 14  
-        self.rage = 20      
+        self.pts_attaque = 14
+        self.rage = 20
 
     def combattre(self, cible):
         degats = self.pts_attaque + self.rage // 10
-        cible.pv -= degats
-
-    def message(self):
-        print(f"Je suis {self.nom}, un viking féroce avec ({self.pv} points de vie, {self.pts_attaque} points d'attaque, et j'ai la rage à {self.rage}).")
+        cible.ajouter_pv(-degats)
